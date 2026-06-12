@@ -61,6 +61,21 @@ Mỗi report bắt đầu bằng metadata block:
 ## 5. Cross-cutting concerns
 <bảng: concern (logging/error/cache/config/DI/queue) | thư viện | nơi triển khai>
 
+## 5b. Frontend Design Inventory (chỉ repo FE — bắt buộc khi làm UI mới không có Figma)
+### Nền tảng UI
+<thư viện/design system + version, CSS approach, file theme/config>
+### Design token
+<màu, typography, spacing, radius, breakpoint — định nghĩa ở đâu; cảnh báo nếu hardcode rải rác>
+### Component lõi tái dùng
+| Component | Đường dẫn | Props/biến thể | Mức dùng | Ghi chú (wrapper của lib?) |
+### Mẫu màn hình (ứng viên "màn hình mẫu")
+| Dạng | Màn đại diện | Route | File | Lắp từ component nào |
+<List/Table, Form, Detail, Dashboard, Wizard, Auth...>
+### Quy ước hiện hành
+<state, data fetching + loading/error/empty pattern, routing, form, i18n, responsive>
+### Tính nhất quán
+<component trùng, style hardcode, nhiều cách làm 1 việc — cảnh báo vùng dễ chắp vá>
+
 ## 6. Quy tắc kiến trúc & kiểm tra tuân thủ
 ### Kiến trúc dự định
 <nguồn: ADR/docs hay suy ra từ cấu trúc — ghi rõ>

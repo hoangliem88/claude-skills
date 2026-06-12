@@ -124,10 +124,12 @@ module Pha 1) và code thực tế khi cần xác minh sâu hơn:
      không? Nếu khác đáng kể → ghi thành REQ ẩn loại "Mới" (refactor UI nền) với
      cảnh báo effort — đây là chỗ vỡ estimate phổ biến nhất.
    - **Không Figma (bám giao diện hiện có)**: với mỗi màn hình mới, CHỌN MỘT
-     "MÀN HÌNH MẪU" — màn hình hiện có cùng dạng (cùng kiểu list/form/detail/
-     dashboard) làm chuẩn bố cục + component; ghi vào cột tham chiếu UI của REQ
-     kèm route/file của màn hình mẫu. Yêu cầu UI trong URD không khớp pattern nào
-     hiện có → đưa vào câu hỏi BA (Pha D) thay vì tự sáng tác.
+     "MÀN HÌNH MẪU" từ mục **Frontend Design Inventory** của audit 01 repo FE
+     (phần "Mẫu màn hình" liệt kê sẵn ứng viên theo dạng list/form/detail/
+     dashboard) — chọn màn cùng dạng làm chuẩn bố cục + component; ghi vào cột
+     tham chiếu UI của REQ kèm route/file của màn hình mẫu và danh sách component
+     lõi cần tái dùng. Yêu cầu UI trong URD không khớp pattern/archetype nào hiện
+     có → đưa vào câu hỏi BA (Pha D) thay vì tự sáng tác.
 3. Ghi phụ thuộc giữa các REQ (REQ-05 cần làm trước REQ-08...) và REQ nào chạm
    hotspot/vùng rủi ro từ `04-security-risks.md` — đánh cờ `[hotspot]`.
 4. Effort thô mỗi REQ: S / M / L (quy ước như codebase-audit), ghi rõ là ước lượng

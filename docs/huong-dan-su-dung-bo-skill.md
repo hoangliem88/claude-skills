@@ -1,6 +1,6 @@
 # Tài liệu Sử dụng Bộ Skill Tiếp Nhận Dự Án Brownfield
 
-> Phiên bản 1.2 · Tháng 6/2026 · Áp dụng cho Claude Code (terminal)
+> Phiên bản 1.3 · Tháng 6/2026 · Áp dụng cho Claude Code (terminal)
 > Bộ gồm 4 skill: `codebase-audit` → `gap-analysis` → `implement-ticket` → `acceptance-review`
 
 ---
@@ -121,7 +121,7 @@ claude
 
 Gõ: **"quét codebase: audit backend trước, xong đến frontend"**
 
-Skill chạy 6 pha cho từng repo: Tổng quan → Kiến trúc (kèm kiểm tra vi phạm kiến trúc) → API & luồng dữ liệu (kèm cơ chế đăng ký màn hình/menu) → Business logic → Bảo mật & rủi ro (kèm hotspot, performance smell) → Tổng hợp. Mỗi repo nhận bộ `docs/audit/` và file `CLAUDE.md` riêng; thư mục cha nhận thêm `docs-workspace/00-workspace-overview.md` mô tả hai repo nói chuyện với nhau thế nào.
+Skill chạy 6 pha cho từng repo: Tổng quan → Kiến trúc (kèm kiểm tra vi phạm kiến trúc; **riêng repo FE còn lập Frontend Design Inventory: danh mục component lõi, design token, và các mẫu màn hình làm ứng viên "màn hình mẫu"**) → API & luồng dữ liệu (kèm cơ chế đăng ký màn hình/menu) → Business logic → Bảo mật & rủi ro (kèm hotspot, performance smell) → Tổng hợp. Mỗi repo nhận bộ `docs/audit/` và file `CLAUDE.md` riêng; thư mục cha nhận thêm `docs-workspace/00-workspace-overview.md` mô tả hai repo nói chuyện với nhau thế nào.
 
 **Việc của TL sau khi skill chạy xong (2-3 giờ, bắt buộc):** đọc và verify các report — duyệt bảng quy tắc kiến trúc (Pha 1) theo "gu" của team, đánh dấu finding bảo mật nào là false positive, bổ sung điều skill bỏ sót. Report chưa qua verify của TL không được coi là sự thật chính thức của dự án.
 

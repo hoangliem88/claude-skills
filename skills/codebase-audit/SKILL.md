@@ -76,7 +76,28 @@ Mục tiêu: nhận diện stack, cấu trúc, quy mô. KHÔNG đọc business c
 3. Liệt kê các cross-cutting concern: logging, error handling, caching, config
    management, dependency injection, message queue/event bus — mỗi cái dùng thư viện gì,
    triển khai ở đâu.
-4. **Kiểm tra vi phạm kiến trúc (architecture conformance)**:
+5. **(CHỈ repo Frontend) Danh mục Component & Ngôn ngữ thiết kế** — bắt buộc khi
+   dự án sẽ làm UI mới mà KHÔNG có Figma (bám giao diện hiện có). Mục tiêu: lập
+   "catalog" đủ để sau này gán màn hình mẫu và biết tái dùng gì. Đọc reference
+   `references/fe-design-inventory.md` để biết cách quét từng hệ FE. Gồm:
+   a. **Thư viện UI nền**: dùng design system/component lib nào (MUI, Ant, shadcn,
+      Bootstrap, Tailwind thuần, hay custom), version; theme/config ở đâu.
+   b. **Design token**: màu, typography, spacing, radius, shadow, breakpoint —
+      định nghĩa ở đâu (theme file, CSS variables, tailwind.config, SCSS vars).
+   c. **Component tái dùng**: liệt kê component dùng chung (Button, Input, Modal,
+      Table, Card, Form field, Layout, Pagination...) — tên, đường dẫn, props/biến
+      thể chính. Đánh dấu component "lõi" được dùng nhiều nhất.
+   d. **Mẫu màn hình (page archetype)**: phân loại các màn hiện có theo dạng —
+      list/table, form (create/edit), detail, dashboard, wizard, master-detail —
+      mỗi dạng nêu 1-2 màn ĐẠI DIỆN (route + file) làm ứng viên "màn hình mẫu".
+   e. **Quy ước hiện hành**: cách tổ chức state (store/context/hook), data fetching
+      (gọi API ở đâu, loading/error/empty xử lý theo pattern nào), routing, i18n,
+      responsive — vì màn mới phải theo cùng quy ước mới đồng bộ.
+   f. **Tính nhất quán**: ghi nhận chỗ lệch chuẩn (component trùng chức năng,
+      style inline rải rác, nhiều cách làm cùng một việc) — cảnh báo vùng dễ
+      sinh UI chắp vá.
+   Ghi vào report Template 01 mục "Frontend Design Inventory".
+6. **Kiểm tra vi phạm kiến trúc (architecture conformance)**:
    a. Suy ra "kiến trúc dự định": ưu tiên từ docs/ADR có sẵn; nếu không có thì từ
       cấu trúc thư mục + naming convention, và ghi rõ là suy ra.
    b. Phát biểu thành **bảng quy tắc tường minh** dạng "X không được phụ thuộc Y"
@@ -87,9 +108,9 @@ Mục tiêu: nhận diện stack, cấu trúc, quy mô. KHÔNG đọc business c
       không có tool thì grep import/using/require theo từng quy tắc.
    d. Liệt kê vi phạm thành bảng: quy tắc | vị trí vi phạm (file:line) | mức độ |
       gợi ý sửa. Ghi chú quy tắc nào có thể đưa vào CI để chặn vi phạm mới.
-5. Đánh giá: điểm mạnh kiến trúc, điểm "lệch chuẩn" khác chưa nằm trong quy tắc
+7. Đánh giá: điểm mạnh kiến trúc, điểm "lệch chuẩn" khác chưa nằm trong quy tắc
    (god class/module, coupling cao giữa module), tổng hợp mức tuân thủ.
-6. Ghi report theo Template 01.
+8. Ghi report theo Template 01.
 
 ### Pha 2 — API & Data Flow  → `docs/audit/02-api-flows.md`
 
