@@ -8,15 +8,23 @@
 
 # 06 · Gap Matrix — URD/Figma vs Codebase
 
+## 0. Cần TL review trước (độ tin cậy Thấp / chưa xác minh)
+<dồn các REQ skill không chắc lên đây để TL kiểm trước khi tách ticket>
+| REQ | Vấn đề | Skill đã tìm ở đâu | Cần xác nhận gì |
+
+## 0b. Bảng phủ URD (chống sót)
+<mọi heading/mục/dòng bảng của URD → map sang REQ nào; phần không map ghi lý do>
+| Mục URD | REQ sinh ra | Ghi chú (nếu không sinh REQ: vì sao) |
+
 ## 1. Tổng hợp
 | Phân loại | Số REQ | Effort tổng (thô) |
 | Đã có | n | — | Sửa | n | xS yM zL | Mới | n | ... | Mâu thuẫn | n | blocked |
-<2-3 câu nhận định: scope nặng ở đâu, rủi ro lớn nhất>
+<2-3 câu nhận định: scope nặng ở đâu, rủi ro lớn nhất, bao nhiêu REQ độ tin cậy thấp>
 
 ## 2. Ma trận chi tiết
-| REQ | Mô tả | Nguồn URD | Figma | Phân loại | Vùng code ảnh hưởng | Effort | Cờ |
-| REQ-01 | ... | §2.1.3 | dang-nhap | Sửa | `src/auth/*` → audit 02 §4 | M | [hotspot] |
-<Cờ: [hotspot] [mơ hồ] [blocked] [design-system] [phụ-thuộc:REQ-xx]>
+| REQ | Mô tả | Nguồn URD (trích câu gốc) | Tham chiếu UI | Phân loại | Bằng chứng code (file:line) | Độ tin cậy | Effort | Cờ |
+| REQ-01 | ... | §2.1.3 "..." | dang-nhap | Sửa | `src/auth/login.ts:40` | Cao | M | [hotspot] |
+<Cờ: [hotspot] [mơ hồ] [blocked] [design-system] [chưa xác minh] [phụ-thuộc:REQ-xx]>
 
 ## 3. Chi tiết REQ loại Sửa/Mới/Mâu thuẫn
 ### REQ-xx — <tên>
@@ -56,7 +64,34 @@ cần mở rộng / cần refactor nền — nếu refactor nền thì REQ ẩn 
 <cùng format>
 ```
 
-## Template 08 — Tickets (`docs/gap/08-tickets.md`)
+## Template Conformance Matrix — chế độ ĐỐI SOÁT (`06-conformance-matrix.md`)
+
+```markdown
+> **Dự án:** <tên> · **Ngày:** <YYYY-MM-DD> · **URD:** <tên, version/ngày>
+> **Chế độ:** ĐỐI SOÁT (tài liệu cũ vs code) · **Audit base:** <commit>
+
+# 06 · Conformance Matrix — URD vs Code
+
+## 1. Đánh giá độ tin cậy tài liệu
+<% REQ khớp; số điểm Thiếu/Khác/Một phần; kết luận: tài liệu có đáng dựa vào không>
+
+## 2. Bảng phủ URD
+| Mục URD | REQ | Ghi chú |
+
+## 3. Đối soát yêu cầu ↔ code
+| REQ | Yêu cầu (trích URD) | Trạng thái | Bằng chứng code (file:line) | Độ tin cậy | Ghi chú |
+<Trạng thái: Khớp / Thiếu / Khác / Một phần>
+
+## 4. Chức năng code KHÔNG có trong tài liệu (undocumented)
+| Chức năng/endpoint | Vị trí (file:line) | Phỏng đoán mục đích (suy đoán) |
+
+## 5. Điểm cần chốt với BA
+<các điểm Khác/Một phần/undocumented → link sang 07-questions-for-ba.md>
+```
+
+---
+
+## Template 08 — Ticket / Implementation Spec (`08-tickets.md`)
 
 ```markdown
 # 08 · Ticket nháp + Context Pack
@@ -72,6 +107,10 @@ cần mở rộng / cần refactor nền — nếu refactor nền thì REQ ẩn 
 **Yêu cầu**: <tóm tắt + trích URD §x>
 **Tham chiếu UI**: <link/tên frame Figma; HOẶC chế độ không Figma: màn hình mẫu
 `<tên màn hình>` (route, file component) — làm theo bố cục/component của màn này>
+**Hợp đồng kỹ thuật** (đủ để code):
+- BE: `<METHOD> <path>` · request `{...}` · response `{...}` · mã lỗi `<...>`
+- FE: props/state chính `<...>` · gọi API `<endpoint>` · điều hướng tới `<route>`
+**Độ tin cậy REQ**: <Cao/Vừa/Thấp — Thấp thì ghi "làm rõ trước khi code">
 **Vùng code ảnh hưởng**:
 - <file/module> — <vai trò> (audit: `docs/audit/0x-...md#...`)
 - Endpoint/bảng DB liên quan: ...

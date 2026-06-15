@@ -1,6 +1,6 @@
 # Tài liệu Sử dụng Bộ Skill Tiếp Nhận Dự Án Brownfield
 
-> Phiên bản 1.3 · Tháng 6/2026 · Áp dụng cho Claude Code (terminal)
+> Phiên bản 1.5 · Tháng 6/2026 · Áp dụng cho Claude Code (terminal)
 > Bộ gồm 4 skill: `codebase-audit` → `gap-analysis` → `implement-ticket` → `acceptance-review`
 
 ---
@@ -129,7 +129,7 @@ Nếu audit chạy trước khi ký nhận bàn giao, dùng ngay section "Checkl
 
 ### Giai đoạn 2 — TL chạy gap analysis (ngày 2-4)
 
-Đảm bảo URD + Figma đã nằm trong `docs-workspace/requirements/`, rồi gõ:
+Trước hết xác định **chế độ**: tài liệu mô tả hệ thống ĐANG chạy (đối soát) hay mô tả thứ cần XÂY thêm (lập kế hoạch). Đảm bảo URD + Figma đã nằm trong `docs-workspace/requirements/`, rồi gõ:
 
 **"chạy gap analysis với URD và Figma trong docs-workspace/requirements"** (dùng ảnh thì thêm: *"Figma dùng ảnh trong thư mục figma/, bỏ qua MCP"*)
 

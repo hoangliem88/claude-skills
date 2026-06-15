@@ -121,6 +121,12 @@ Mục tiêu: nhận diện stack, cấu trúc, quy mô. KHÔNG đọc business c
 2. Lập **bảng endpoint**: Method | Path | Handler (file:line) | Auth yêu cầu |
    Mô tả ngắn. Nhóm theo domain/module. Nếu >80 endpoint, liệt kê đầy đủ ở bảng
    nhưng chỉ mô tả chi tiết nhóm quan trọng.
+   **Chống sót (bắt buộc)**: đếm endpoint bằng ÍT NHẤT HAI cách độc lập rồi đối
+   chiếu — vd grep pattern route của framework (xem discovery-playbook) ĐẾM tổng,
+   so với số dòng trong bảng vừa lập; chênh lệch → truy tìm phần thiếu (route
+   khai báo động, gom nhóm bằng prefix/router con, file route phụ, versioned API
+   v1/v2, route đăng ký runtime). Ghi cả con số đối chiếu vào report để người đọc
+   biết độ phủ. Nếu có OpenAPI/Swagger spec → đối chiếu bảng với spec, chênh thì nêu.
 3. Mô tả **middleware/filter chain**: thứ tự thực thi từ request vào đến handler
    (auth, validation, rate limit, logging...).
 4. **Cơ chế đăng ký màn hình/menu/route** — xác định dự án thuộc loại nào:
@@ -150,12 +156,19 @@ Mục tiêu: nhận diện stack, cấu trúc, quy mô. KHÔNG đọc business c
 
 1. Từ Pha 2, xác định các **domain nghiệp vụ chính** (vd: đặt hàng, thanh toán,
    quản lý user...). Với mỗi domain, đọc service/use-case chủ chốt.
-2. Với mỗi nghiệp vụ chính, mô tả bằng ngôn ngữ tự nhiên: input → các bước xử lý →
-   điều kiện rẽ nhánh → side effect (ghi DB, gửi event, gọi external) → output.
-   Flowchart Mermaid cho nghiệp vụ phức tạp.
+2. Với mỗi nghiệp vụ chính, mô tả theo HAI PHẦN TÁCH BẠCH (không trộn lẫn):
+   - **Hành vi (FACT — bám code)**: input → các bước xử lý → điều kiện rẽ nhánh →
+     side effect (ghi DB, gửi event, gọi external) → output. Mỗi bước dẫn file:line.
+     Phần này phải đọc code xác nhận, KHÔNG suy diễn. Flowchart Mermaid nếu phức tạp.
+   - **Ý đồ nghiệp vụ (SUY ĐOÁN — gắn nhãn rõ)**: "tại sao" code làm vậy, mục đích
+     nghiệp vụ. LUÔN đánh dấu `(suy đoán)` và mức độ chắc. Mọi suy đoán về ý đồ
+     được đẩy thành câu hỏi trong mục "vùng mờ" để BA/dev cũ xác nhận — KHÔNG trình
+     bày như sự thật. Người đọc phải phân biệt được đâu là code chắc chắn làm,
+     đâu là phỏng đoán của skill.
 3. Ghi nhận **quy tắc nghiệp vụ ngầm** (implicit business rules): magic number,
    hằng số hardcode có ý nghĩa nghiệp vụ, điều kiện đặc biệt không có comment.
-   Đây là phần giá trị nhất cho người tiếp nhận dự án.
+   Ghi giá trị + vị trí (fact); ý nghĩa nghiệp vụ của nó gắn `(suy đoán)` nếu không
+   có tài liệu xác nhận. Đây là phần giá trị nhất cho người tiếp nhận dự án.
 4. Liệt kê **vùng mờ**: TODO/FIXME/HACK comment (grep), code có vẻ dead/unreachable,
    logic mâu thuẫn giữa các nơi, chỗ skill không chắc chắn ý đồ — đánh dấu rõ để
    dev cũ (nếu còn) xác nhận.
